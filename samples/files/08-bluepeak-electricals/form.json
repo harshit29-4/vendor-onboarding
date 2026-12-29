@@ -1,0 +1,34 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Rohan Iyer",
+    "department": "Warehouse Operations",
+    "reason": "Rewiring of the loading bay",
+    "supplies": "Cables and switchgear",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Bluepeak Electricals Private Limited",
+    "trade_name": "Bluepeak Electricals Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "Unit 6, Balanagar, Hyderabad, Telangana 500037",
+    "state": "Telangana",
+    "contact_name": "Sridhar Rao",
+    "email": "accounts@bluepeakelectricals.example",
+    "phone": "+91 40 0000 1808",
+    "pan": "ZZBCB1290F",
+    "gst_registered": true,
+    "gstin": "36ZZBCB1290F1ZX",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Bluepeak Electricals Private Limited",
+    "account_number": "60480033417820",
+    "ifsc": "SHYB0002017"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf",
+    "incorporation_certificate.pdf"
+  ]
+}

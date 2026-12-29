@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change bank details</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a>Vendor onboarding</a></nav></header>
+<main class="narrow">
+  <h1>Change bank details</h1>
+  <p id="intro" class="soft">For vendors that are already active. A person confirms every change by phone.</p>
+  <p class="note">This is a public demo. Please use made-up details and documents only: the free AI service may use what it is sent to improve its products.</p>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <div id="sent" class="card" hidden>
+    <h2>Sent, thank you</h2>
+    <p>The accounts team is checking your details. They will write to you if anything is missing.</p>
+    <p class="soft">For the demo, you can switch to the accounts team's side.</p>
+    <a id="case" class="button">Watch the case run</a>
+  </div>
+
+  <form id="form">
+    <div class="card">
+      <button id="sample" type="button" class="quiet">Fill in from a sample vendor</button>
+      <p id="downloads" class="small" style="margin: 12px 0 0" hidden></p>
+    </div>
+    <div class="card">
+      <h2>Who you are</h2>
+      <div class="fields">
+        <label class="wide">Legal name <input type="text" name="legal_name" required maxlength="200"></label>
+        <label>PAN <input type="text" name="pan" required maxlength="20"></label>
+        <label>GSTIN <span class="soft">(if registered)</span> <input type="text" name="gstin" maxlength="20"></label>
+        <label class="wide">Contact name <input type="text" name="contact_name" required maxlength="200"></label>
+        <label>Email <input type="email" name="email" required maxlength="200"></label>
+        <label>Phone <input type="text" name="phone" required maxlength="30"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>New bank account</h2>
+      <div class="fields">
+        <label class="wide">Name on the account <input type="text" name="bank_account_name" required maxlength="200"></label>
+        <label>Account number <input type="text" name="account_number" required maxlength="30"></label>
+        <label>IFSC <input type="text" name="ifsc" required maxlength="20"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Documents</h2>
+      <p class="soft small">The letter must be signed and show the old and the new account.</p>
+      <div id="files" class="fields"></div>
+    </div>
+    <button>Send the request</button>
+  </form>
+</main>
+<script src="/static/common.js"></script>
+<script>
+const form = $("form");
+const DOCUMENTS = [{ name: "bank_change_letter", label: "bank change letter" }, { name: "cancelled_cheque", label: "cancelled cheque" }];
+const showFiles = () => $("files").replaceChildren(...DOCUMENTS.map(fileInput));
+showFiles();
+
+$("sample").onclick = () => during($("sample"), async () => {
+  const sample = (await api("/api/samples")).find((s) => s.request.type === "bank_change");
+  for (const input of form.querySelectorAll("input[name]")) input.value = sample.form[input.name] ?? "";
+  await pickSampleFiles(sample.id, sample.documents);
+  showFiles();
+});
+
+form.onsubmit = (event) => {
+  event.preventDefault();
+  const values = Object.fromEntries([...new FormData(form)].filter(([, v]) => typeof v === "string"));
+  during(event.submitter, () => sendUpload("/api/bank-change", { ...values, gst_registered: Boolean(values.gstin) }));
+};
+</script>
+</body>
+</html>

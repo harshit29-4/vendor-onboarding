@@ -1,0 +1,33 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Sana Qureshi",
+    "department": "Facilities",
+    "reason": "Local supplier for urgent repairs",
+    "supplies": "Hardware and small tools",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Ramesh Kumar",
+    "trade_name": "Kumar Traders",
+    "business_type": "Sole Proprietorship",
+    "address": "Shop 8, Lane 3, Karol Bagh, New Delhi, Delhi 110005",
+    "state": "Delhi",
+    "contact_name": "Ramesh Kumar",
+    "email": "accounts@kumartraders.example",
+    "phone": "+91 11 0000 1303",
+    "pan": "ZZKPK2954H",
+    "gst_registered": true,
+    "gstin": "07ZZKPK2954H1ZG",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Ramesh Kumar",
+    "account_number": "10550038246",
+    "ifsc": "SHYB0000841"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf"
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a vendor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a href="/">Vendor onboarding</a><a href="/">Start</a><a href="/cases">Past runs</a><a href="/monitoring">AI monitoring</a></nav></header>
+<main class="narrow">
+  <h1>Request a vendor</h1>
+  <p class="soft">Say who you need and why. You then get a form link for the vendor.</p>
+  <p id="problem" class="problem" role="alert" hidden></p>
+
+  <div id="done" class="card" hidden>
+    <h2>Request saved</h2>
+    <p>In real use this link goes to the vendor by email. Here you can open it yourself.</p>
+    <p><a id="link" class="button">Open the vendor's form</a></p>
+    <p><a id="case">See the case</a></p>
+  </div>
+
+  <form id="form" class="card">
+    <div class="fields">
+      <label class="wide">Fill in from a sample vendor <span class="soft">(made-up data)</span>
+        <select id="sample"><option value="">None, I will type it</option></select></label>
+      <label class="wide">Vendor name <input type="text" name="vendor_name" required maxlength="120"></label>
+      <label>Your name <input type="text" name="requester" required maxlength="80"></label>
+      <label>Department <input type="text" name="department" required maxlength="80"></label>
+      <label class="wide">Why is this vendor needed? <input type="text" name="reason" required maxlength="200"></label>
+      <label class="wide">What will they supply? <input type="text" name="supplies" required maxlength="200"></label>
+      <label class="wide tick"><input type="checkbox" name="iso_required"> The vendor must have an ISO 9001 certificate</label>
+      <div class="wide"><button>Save the request</button></div>
+    </div>
+  </form>
+</main>
+<script src="/static/common.js"></script>
+<script>
+const form = $("form");
+let samples = [];
+
+api("/api/samples").then((found) => {
+  samples = found = found.filter((s) => s.request.type === "new_vendor");
+  $("sample").append(...found.map((s) => el("option", { value: s.id },
+    `${s.form.trade_name}: ${s.situation}`)));
+}).catch(showProblem);
+
+$("sample").onchange = () => {
+  const sample = samples.find((s) => s.id === $("sample").value);
+  if (!sample) return form.reset();
+  form.vendor_name.value = sample.form.trade_name;
+  for (const key of ["requester", "department", "reason", "supplies"]) form[key].value = sample.request[key];
+  form.iso_required.checked = sample.request.iso_required;
+};
+
+form.onsubmit = (event) => {
+  event.preventDefault();
+  during(event.submitter, async () => {
+    const body = Object.fromEntries(new FormData(form));
+    const saved = await postJson("/api/cases", { ...body, iso_required: form.iso_required.checked });
+    const sample = $("sample").value;
+    $("link").href = `/form/${saved.link_code}` + (sample ? `?sample=${encodeURIComponent(sample)}` : "");
+    $("case").href = `/case/${saved.id}`;
+    form.hidden = true;
+    $("done").hidden = false;
+    $("link").focus();
+  });
+};
+</script>
+</body>
+</html>

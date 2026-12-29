@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor form</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a>Vendor onboarding</a></nav></header>
+<main class="narrow">
+  <h1 id="title">Vendor details</h1>
+  <p id="intro" class="soft">Fill in your details and add the documents. We check them against each other.</p>
+  <p class="note">This is a public demo. Please use made-up details and documents only: the free AI service may use what it is sent to improve its products.</p>
+  <p id="problem" class="problem" role="alert" hidden></p>
+
+  <div id="sent" class="card" hidden>
+    <h2>Sent, thank you</h2>
+    <p>The accounts team is checking your details. They will write to you if anything is missing.</p>
+    <p class="soft">For the demo, you can switch to the accounts team's side.</p>
+    <a id="case" class="button">Watch the case run</a>
+  </div>
+
+  <form id="form" hidden>
+    <div id="samples" class="card" hidden>
+      <label>Fill in from a sample vendor <span class="soft">(made-up data, for the demo)</span>
+        <select id="sample"><option value="">None, I will type it</option></select></label>
+      <p id="downloads" class="small" style="margin: 12px 0 0" hidden></p>
+    </div>
+    <div class="card">
+      <h2>Your business</h2>
+      <div class="fields">
+        <label>Legal name <input type="text" name="legal_name" required maxlength="200"></label>
+        <label>Trade name <input type="text" name="trade_name" maxlength="200"></label>
+        <label>Business type <select name="business_type" required>
+          <option value="">Choose one</option><option>Private Limited Company</option><option>Public Limited Company</option>
+          <option>Limited Liability Partnership</option><option>Partnership</option><option>Sole Proprietorship</option></select></label>
+        <label>State <select name="state" required><option value="">Choose one</option></select></label>
+        <label class="wide">Address <input type="text" name="address" required maxlength="200"></label>
+        <label>PAN <input type="text" name="pan" required maxlength="20"></label>
+        <label>Are you GST-registered? <select name="gst_registered" required>
+          <option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+        <label id="gstin-field" class="wide" hidden>GSTIN (GST number) <input type="text" name="gstin" maxlength="20"></label>
+        <label class="wide">Are you a micro or small enterprise? <select name="micro_or_small" required>
+          <option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+        <label id="udyam-field" class="wide" hidden>Udyam number <input type="text" name="udyam_number" maxlength="30"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Contact</h2>
+      <div class="fields">
+        <label class="wide">Contact name <input type="text" name="contact_name" required maxlength="200"></label>
+        <label>Email <input type="email" name="email" required maxlength="200"></label>
+        <label>Phone <input type="text" name="phone" required maxlength="30"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Bank account</h2>
+      <div class="fields">
+        <label class="wide">Name on the account <input type="text" name="bank_account_name" required maxlength="200"></label>
+        <label>Account number <input type="text" name="account_number" required maxlength="30"></label>
+        <label>IFSC <input type="text" name="ifsc" required maxlength="20"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Documents</h2>
+      <p class="soft small">PDF, JPG or PNG, up to 5 MB and 5 pages each. The list follows your answers above.</p>
+      <div id="files" class="fields"></div>
+    </div>
+    <button>Send to the accounts team</button>
+  </form>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/form.js"></script>
+</body>
+</html>

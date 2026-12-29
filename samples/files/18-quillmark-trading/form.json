@@ -1,0 +1,33 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Karan Bose",
+    "department": "Human Resources",
+    "reason": "Welcome kits",
+    "supplies": "General goods",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Quillmark Trading Company",
+    "trade_name": "Quillmark Trading Company",
+    "business_type": "Partnership",
+    "address": "26 Sadar Bazaar, New Delhi, Delhi 110006",
+    "state": "Delhi",
+    "contact_name": "Mohit Arora",
+    "email": "accounts@quillmarktrading.example",
+    "phone": "+91 11 0000 2818",
+    "pan": "ZZYFQ1647V",
+    "gst_registered": true,
+    "gstin": "07ZZYFQ1647V1ZS",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Quillmark Trading Company",
+    "account_number": "10550064812",
+    "ifsc": "SHYB0000867"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf"
+  ]
+}

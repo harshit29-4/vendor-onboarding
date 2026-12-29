@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor onboarding</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a href="/">Vendor onboarding</a><a href="/" aria-current="page">Start</a><a href="/cases">Past runs</a><a href="/monitoring">AI monitoring</a></nav></header>
+<section class="band home"><div>
+  <div class="opening">
+    <h1>Every new vendor travels one route before we pay</h1>
+    <p class="lead">Send a vendor down the line and watch every stop. The app does the checking, and halts where a person is needed.</p>
+  </div>
+  <div id="map"></div>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <div id="stories" class="stories"></div>
+  <div class="own"><p class="soft">All vendors and documents are made up. Every run is real: the AI reads the documents again each time.</p>
+    <a class="button quiet" href="/request">Upload your own vendor</a> <a class="button quiet" href="/bank-change">Change a vendor's bank account</a></div>
+</div></section>
+<main>
+  <section>
+    <h2>More situations</h2>
+    <p class="soft">Each one is a different problem that turns up in real onboarding.</p>
+    <ul id="more" class="more"></ul>
+  </section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/simulate.js"></script>
+<script src="/static/route.js"></script>
+<script>
+routeMap($("map"));
+const STORIES = {
+  "01-mahua-packaging": "Every document is there and everything matches.",
+  "02-saltpan-logistics": "A document is missing. The reply brings it, along with a new bank account.",
+  "03-kumar-traders": "The bank account is in Ramesh Kumar's name, not the shop's.",
+  "04-nilgiri-foods": "A vendor we already pay asks us to send the money to a new account.",
+};
+
+async function load() {
+  const [samples, cases] = await Promise.all([api("/api/samples"), api("/api/cases")]);
+  const begin = (sample) => {
+    const button = el("button", { type: "button", ariaLabel: `Send ${sample.form.trade_name || sample.form.legal_name}` }, "Send");
+    button.onclick = () => during(button, async () => {
+      button.textContent = "Sending...";
+      try {
+        location.href = `/case/${await startSample(sample)}#play`;
+      } finally {
+        button.textContent = "Send";
+      }
+    });
+    return button;
+  };
+  const name = (sample) => (sample.form.trade_name || sample.form.legal_name).replace(" Private Limited", "");
+  // A vendor that a person rejected is remembered as well, so a new run stops at a reviewer.
+  const rejected = (sample) => sample.request.type === "new_vendor" && cases.find((c) => c.status === "rejected" && c.judged && c.type === "new_vendor"
+    && [sample.form.trade_name, sample.form.legal_name].includes(c.vendor_name));
+  // An approved vendor is on file now, so the same run would end differently.
+  const approved = (sample) => cases.find((c) => c.status === "approved" && c.type === sample.request.type
+    && [sample.form.trade_name, sample.form.legal_name].includes(c.vendor_name));
+  const approvedNote = (sample) => {
+    const before = approved(sample);
+    const turnedDown = !before && rejected(sample);
+    if (turnedDown) return el("p", { className: "small soft" }, "Rejected in ", el("a", { href: `/case/${turnedDown.id}` }, `case ${turnedDown.id}`),
+      ", so a new run goes to a reviewer.");
+    return before && el("p", { className: "small soft" }, "Already approved in ", el("a", { href: `/case/${before.id}` }, `case ${before.id}`),
+      ", so a new run is stopped as a duplicate.");
+  };
+  $("stories").replaceChildren(...samples.filter((s) => STORIES[s.id]).map((s) => {
+    const note = approvedNote(s);
+    note?.append(" ", el("a", { href: "/cases#reset" }, "Reset the demo"), " to start fresh.");
+    return el("article", {}, el("h2", {}, name(s)), el("p", { className: "soft" }, STORIES[s.id]), note, begin(s));
+  }));
+  $("more").replaceChildren(...samples.filter((s) => !STORIES[s.id]).map((s) =>
+    el("li", {}, el("div", {}, el("strong", {}, name(s)), el("span", { className: "soft" }, s.situation), approvedNote(s)), begin(s))));
+}
+load().catch(showProblem);
+addEventListener("pageshow", (event) => { if (event.persisted) load().catch(showProblem); });
+</script>
+</body>
+</html>

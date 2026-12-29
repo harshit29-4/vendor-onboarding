@@ -1,0 +1,34 @@
+{
+  "from_email": "accounts@saltpanloglstics.example",
+  "message": "Please find attached our certificate of incorporation. We have also updated our bank account, please use the new details for all payments.",
+  "request": {
+    "type": "new_vendor",
+    "requester": "Priya Menon",
+    "department": "Supply Chain",
+    "reason": "Extra trucks for the festive season",
+    "supplies": "Road freight between Chennai and Bengaluru",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Saltpan Logistics Private Limited",
+    "trade_name": "Saltpan Logistics Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "22 Harbour Link Road, Ennore, Chennai, Tamil Nadu 600057",
+    "state": "Tamil Nadu",
+    "contact_name": "Arvind Raman",
+    "email": "accounts@saltpanlogistics.example",
+    "phone": "+91 44 0000 1252",
+    "pan": "ZZRCS8406D",
+    "gst_registered": true,
+    "gstin": "33ZZRCS8406D1Z6",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Saltpan Logistics Private Limited",
+    "account_number": "60480071362509",
+    "ifsc": "SHYB0002265"
+  },
+  "documents": [
+    "incorporation_certificate.pdf",
+    "cancelled_cheque.pdf"
+  ]
+}

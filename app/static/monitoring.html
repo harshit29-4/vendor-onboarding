@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI monitoring</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a href="/">Vendor onboarding</a><a href="/">Start</a><a href="/cases">Past runs</a><a href="/monitoring" aria-current="page">AI monitoring</a></nav></header>
+<main>
+  <div class="top"><div><h1>AI monitoring</h1>
+    <p class="soft">What Mira did in every case. The log never holds anything from the documents.</p></div></div>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <dl id="totals" class="totals"></dl>
+  <div class="card scroll">
+    <h2>Latest requests</h2>
+    <p id="empty" hidden>No AI requests yet.</p>
+    <table id="table" hidden>
+      <thead><tr><th>Time</th><th>Case</th><th>Job</th><th>Result</th><th>Files</th><th>Seconds</th><th>Tokens</th><th>Model and prompt version</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+const JOBS = { read_documents: "Read documents", second_look: "Read an unclear scan again", draft_message: "Draft a message", answer_question: "Answer a question",
+  guardrail: "Guardrail stopped a text", value_dropped: "Value not confirmed, so not used" };
+
+async function load() {
+  const { totals: t, calls } = await api("/api/monitoring");
+  $("totals").replaceChildren(...[
+    ["AI requests", t.requests], ["Failed", t.failed], ["Average seconds", t.average_seconds],
+    ["Files read", t.files_read], ["Files from the cache", t.files_from_cache], ["Tokens", t.tokens.toLocaleString()],
+    ["Texts held back", t.held_back], ["Values not used", t.values_dropped], ["Cost", `$${t.cost.toFixed(2)}`],
+  ].map(([label, value]) => el("div", {}, el("dt", {}, label), el("dd", {}, String(value)))));
+  $("empty").hidden = calls.length > 0;
+  $("table").hidden = calls.length === 0;
+  $("rows").replaceChildren(...calls.map((c) => el("tr", {},
+    el("td", { className: "soft small" }, when(c.at)),
+    el("td", {}, c.case_id ? el("a", { href: `/case/${c.case_id}` }, c.vendor_name) : ""),
+    el("td", {}, JOBS[c.job] || c.job),
+    el("td", {}, c.outcome === "ok" ? "OK" : capital(c.outcome)),
+    el("td", {}, String(c.files || "")), el("td", {}, c.model ? String(c.seconds) : ""), el("td", {}, String(c.tokens || "")),
+    el("td", { className: "soft small" }, c.model ? `${c.model}, ${c.prompt_version}` : ""))));
+}
+load().catch(showProblem);
+</script>
+</body>
+</html>

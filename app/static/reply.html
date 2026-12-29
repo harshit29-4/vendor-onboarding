@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reply</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a>Vendor onboarding</a></nav></header>
+<main class="narrow">
+  <h1 id="title">Reply</h1>
+  <p id="intro" class="soft"></p>
+  <p class="note">This is a public demo. Please use made-up details and documents only: the free AI service may use what it is sent to improve its products.</p>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <div id="sent" class="card" hidden>
+    <h2>Sent, thank you</h2>
+    <p>The accounts team is checking your details. They will write to you if anything is missing.</p>
+    <p class="soft">For the demo, you can switch to the accounts team's side.</p>
+    <a id="case" class="button">Watch the case run</a>
+  </div>
+
+  <form id="form" hidden>
+    <div class="card">
+      <h2 id="subject"></h2>
+      <p id="body" class="message"></p>
+    </div>
+    <div id="sample-card" class="card" hidden>
+      <button id="sample" type="button" class="quiet">Fill in the sample reply</button>
+      <p id="note" class="small soft" style="margin: 12px 0 0" hidden></p>
+      <p id="downloads" class="small" style="margin: 12px 0 0" hidden></p>
+    </div>
+    <div class="card">
+      <h2>What we asked for</h2>
+      <div id="asked" class="fields"></div>
+    </div>
+    <details class="card" id="bank">
+      <summary>Our bank details have also changed</summary>
+      <div class="fields" style="margin-top: 16px">
+        <label class="wide">Name on the account <input type="text" name="bank_account_name" maxlength="200"></label>
+        <label>Account number <input type="text" name="account_number" maxlength="30"></label>
+        <label>IFSC <input type="text" name="ifsc" maxlength="20"></label>
+        <div class="wide" id="cheque"></div>
+      </div>
+    </details>
+    <div class="card">
+      <label>Your email address <span class="soft">(stands in for the sender of a real email)</span>
+        <input type="email" name="from_email" required maxlength="200"></label>
+    </div>
+    <button>Send the reply</button>
+  </form>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/reply.js"></script>
+</body>
+</html>

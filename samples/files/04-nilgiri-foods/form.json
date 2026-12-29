@@ -1,0 +1,32 @@
+{
+  "request": {
+    "type": "bank_change",
+    "requester": "Vendor",
+    "department": "Not applicable",
+    "reason": "Change of bank account",
+    "supplies": "Tea, coffee and pantry supplies",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Nilgiri Foods Private Limited",
+    "trade_name": "Nilgiri Foods Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "5 Mill Road, Peenya, Bengaluru, Karnataka 560058",
+    "state": "Karnataka",
+    "contact_name": "Divya Shetty",
+    "email": "accounts@nilgirifoods.example",
+    "phone": "+91 80 0000 1404",
+    "pan": "ZZHCN6618B",
+    "gst_registered": true,
+    "gstin": "29ZZHCN6618B1ZC",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Nilgiri Foods Private Limited",
+    "account_number": "31890047720164",
+    "ifsc": "NRMB0000562"
+  },
+  "documents": [
+    "bank_change_letter.pdf",
+    "cancelled_cheque.pdf"
+  ]
+}

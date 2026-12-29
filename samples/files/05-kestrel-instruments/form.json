@@ -1,0 +1,36 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Farah Khan",
+    "department": "Quality",
+    "reason": "Calibrated scales for the lab",
+    "supplies": "Weighing scales and gauges",
+    "iso_required": true
+  },
+  "form": {
+    "legal_name": "Kestrel Instruments Private Limited",
+    "trade_name": "Kestrel Instruments Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "41 Tumkur Road, Yeshwanthpur, Bengaluru, Karnataka 560022",
+    "state": "Karnataka",
+    "contact_name": "Manoj Hegde",
+    "email": "accounts@kestrelinstruments.example",
+    "phone": "+91 80 0000 1555",
+    "pan": "ZZECK3158R",
+    "gst_registered": true,
+    "gstin": "29ZZECK3158R1ZO",
+    "micro_or_small": true,
+    "udyam_number": "UDYAM-KR-03-0000555",
+    "bank_account_name": "Kestrel Instruments Private Limited",
+    "account_number": "50210006637091",
+    "ifsc": "UDCB0003342"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf",
+    "incorporation_certificate.pdf",
+    "udyam_certificate.pdf",
+    "iso_certificate.pdf"
+  ]
+}

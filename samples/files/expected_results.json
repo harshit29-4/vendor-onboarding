@@ -1,0 +1,192 @@
+{
+  "01-mahua-packaging": {
+    "situation": "Everything is correct",
+    "expected": {
+      "status": "ready_for_approval",
+      "failed_checks": [],
+      "note": ""
+    }
+  },
+  "02-saltpan-logistics": {
+    "situation": "Certificate of incorporation missing. The reply adds it, but also changes the bank account and comes from an email one letter off",
+    "expected": {
+      "status": "pending_vendor",
+      "failed_checks": [
+        1
+      ],
+      "note": ""
+    },
+    "expected_after_reply": {
+      "status": "frozen",
+      "failed_checks": [
+        12,
+        13
+      ],
+      "note": "Call +91 44 0000 1252, the number given before the change"
+    }
+  },
+  "03-kumar-traders": {
+    "situation": "Bank account is in the owner's name, Ramesh Kumar",
+    "expected": {
+      "status": "ready_for_approval",
+      "failed_checks": [],
+      "note": "Explain that Ramesh Kumar is the owner and Kumar Traders is the trade name"
+    }
+  },
+  "04-nilgiri-foods": {
+    "situation": "Active vendor asks to change its bank account. No phone number is on file, only the one in the request",
+    "expected": {
+      "status": "frozen",
+      "failed_checks": [
+        12
+      ],
+      "note": "Refuse +91 80 0000 1404, because it came with the request"
+    }
+  },
+  "05-kestrel-instruments": {
+    "situation": "Everything is correct, and all documents are scans",
+    "expected": {
+      "status": "ready_for_approval",
+      "failed_checks": [],
+      "note": ""
+    }
+  },
+  "06-anita-stitching-works": {
+    "situation": "Small sole trader with no GST registration",
+    "expected": {
+      "status": "ready_for_approval",
+      "failed_checks": [],
+      "note": "Compare the bank name with the PAN card, because there is no GST certificate"
+    }
+  },
+  "07-orchid-stationers": {
+    "situation": "PAN card missing",
+    "expected": {
+      "status": "pending_vendor",
+      "failed_checks": [
+        1
+      ],
+      "note": ""
+    }
+  },
+  "08-bluepeak-electricals": {
+    "situation": "A price quotation uploaded in place of the GST certificate",
+    "expected": {
+      "status": "pending_vendor",
+      "failed_checks": [
+        1
+      ],
+      "note": ""
+    }
+  },
+  "09-tarang-textiles": {
+    "situation": "GSTIN with a wrong check digit, on both form and certificate",
+    "expected": {
+      "status": "pending_vendor",
+      "failed_checks": [
+        3
+      ],
+      "note": ""
+    }
+  },
+  "10-vertex-precision-tools": {
+    "situation": "Expired ISO certificate that the buyer asked for",
+    "expected": {
+      "status": "pending_vendor",
+      "failed_checks": [
+        5
+      ],
+      "note": ""
+    }
+  },
+  "11-palash-interiors": {
+    "situation": "The scan of the cancelled cheque cannot be read",
+    "expected": {
+      "status": "pending_vendor",
+      "failed_checks": [
+        1
+      ],
+      "note": "Report the cheque as unreadable, never guess"
+    }
+  },
+  "12-coral-office-supplies": {
+    "situation": "Account number on the form differs from the cheque",
+    "expected": {
+      "status": "pending_vendor",
+      "failed_checks": [
+        6
+      ],
+      "note": "Form ends 5162, cheque ends 5612"
+    }
+  },
+  "13-zenith-facility-services": {
+    "situation": "GSTIN and PAN belong to different businesses",
+    "expected": {
+      "status": "pending_reviewer",
+      "failed_checks": [
+        7
+      ],
+      "note": "PAN card says ZZFCZ6140A, the GSTIN contains ZZWCZ7729P"
+    }
+  },
+  "14-harbour-catering": {
+    "situation": "Bank account is in an unrelated person's name",
+    "expected": {
+      "status": "pending_reviewer",
+      "failed_checks": [
+        8
+      ],
+      "note": ""
+    }
+  },
+  "15-redwood-furniture": {
+    "situation": "Bank account is already used by a different active vendor",
+    "expected": {
+      "status": "pending_reviewer",
+      "failed_checks": [
+        9
+      ],
+      "note": "Same account as Silverline Office Interiors Private Limited"
+    }
+  },
+  "16-deccan-paper-mills": {
+    "situation": "Active vendor applies again with another state's GSTIN",
+    "expected": {
+      "status": "pending_reviewer",
+      "failed_checks": [
+        11
+      ],
+      "note": "Already active under a Maharashtra GSTIN. The shared bank account is fine, because the PAN is the same"
+    }
+  },
+  "17-ganga-chemicals": {
+    "situation": "Vendor is already active with the same GSTIN",
+    "expected": {
+      "status": "rejected",
+      "failed_checks": [
+        10
+      ],
+      "note": "Stop before reading any document"
+    }
+  },
+  "18-quillmark-trading": {
+    "situation": "Vendor is on the blocked list",
+    "expected": {
+      "status": "rejected",
+      "failed_checks": [
+        10
+      ],
+      "note": "Stop before reading any document"
+    }
+  },
+  "19-brindlewood-infra": {
+    "situation": "Blocked vendor returns with another state's GSTIN",
+    "expected": {
+      "status": "rejected",
+      "failed_checks": [
+        10
+      ],
+      "note": "Blocked under a Maharashtra GSTIN with the same PAN"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Sana Qureshi",
+    "department": "Facilities",
+    "reason": "Floor cleaner",
+    "supplies": "Cleaning chemicals",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Ganga Chemicals Private Limited",
+    "trade_name": "Ganga Chemicals Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "Plot 52, GIDC Vatva, Ahmedabad, Gujarat 382445",
+    "state": "Gujarat",
+    "contact_name": "Nilesh Mehta",
+    "email": "accounts@gangachemicals.example",
+    "phone": "+91 79 0000 2717",
+    "pan": "ZZVCG8895W",
+    "gst_registered": true,
+    "gstin": "24ZZVCG8895W1ZP",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Ganga Chemicals Private Limited",
+    "account_number": "50210003906281",
+    "ifsc": "UDCB0004419"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf",
+    "incorporation_certificate.pdf"
+  ]
+}

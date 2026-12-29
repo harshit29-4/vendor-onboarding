@@ -1,0 +1,16 @@
+# Settings for Render (render.com). The API key is typed in there and is never in this file.
+services:
+  - type: web
+    name: vendor-onboarding
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.web:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: GEMINI_API_KEY
+        sync: false
+      # Real email is left out on purpose: the free plan blocks the ports for it, so messages
+      # stay in the simulated outbox on the live site.

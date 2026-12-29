@@ -1,0 +1,34 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Rohan Iyer",
+    "department": "Warehouse Operations",
+    "reason": "Racks for the new aisle",
+    "supplies": "Steel racks",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Brindlewood Infra Supplies Private Limited",
+    "trade_name": "Brindlewood Infra Supplies Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "77 Anna Salai, Guindy, Chennai, Tamil Nadu 600032",
+    "state": "Tamil Nadu",
+    "contact_name": "Tarun Gill",
+    "email": "accounts@brindlewoodinfra.example",
+    "phone": "+91 44 0000 2919",
+    "pan": "ZZQCB4519X",
+    "gst_registered": true,
+    "gstin": "33ZZQCB4519X1ZL",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Brindlewood Infra Supplies Private Limited",
+    "account_number": "31740097751038",
+    "ifsc": "NRMB0000355"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf",
+    "incorporation_certificate.pdf"
+  ]
+}

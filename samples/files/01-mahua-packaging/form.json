@@ -1,0 +1,34 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Rohan Iyer",
+    "department": "Warehouse Operations",
+    "reason": "Second box supplier for the Pune warehouse",
+    "supplies": "Corrugated boxes and packing material",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Mahua Packaging Private Limited",
+    "trade_name": "Mahua Packaging Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "Plot 14, Chakan Industrial Area, Pune, Maharashtra 410501",
+    "state": "Maharashtra",
+    "contact_name": "Neha Kulkarni",
+    "email": "accounts@mahuapackaging.example",
+    "phone": "+91 20 0000 1151",
+    "pan": "ZZTCM5921K",
+    "gst_registered": true,
+    "gstin": "27ZZTCM5921K1ZQ",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Mahua Packaging Private Limited",
+    "account_number": "50210006158263",
+    "ifsc": "UDCB0001204"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf",
+    "incorporation_certificate.pdf"
+  ]
+}

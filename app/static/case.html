@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a href="/">Vendor onboarding</a><a href="/">Start</a><a href="/cases">Past runs</a><a href="/monitoring">AI monitoring</a></nav></header>
+<section class="band run"><div>
+  <div class="top">
+    <div class="names"><h1 id="name">Case</h1><p id="source" class="source"></p><p id="about"></p></div>
+    <div id="controls" class="controls" hidden>
+      <button id="pause" type="button">Pause</button><button id="next" type="button">Next stop</button><button id="skip" type="button">Skip to the result</button>
+      <button id="replay" type="button">Watch it again</button><button id="again" type="button" hidden>New run with this vendor</button>
+    </div>
+  </div>
+  <div id="map" hidden></div>
+</div></section>
+<main class="run-page">
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <div id="unsent" class="panel" hidden>
+    <p>The vendor has not sent the form yet.</p><a id="link" class="button">Open the vendor's form</a>
+  </div>
+  <div id="say" class="say" aria-live="polite" hidden></div>
+  <div id="scene" class="scene"></div>
+  <div id="more" class="more-info" hidden>
+    <section id="ask-card" hidden>
+      <h2>Ask Mira about this case</h2>
+      <p class="soft small">Mira is the AI assistant. She answers only from this case and the vendor policy, and she cannot decide anything.</p>
+      <form id="ask" class="inline">
+        <label>Your question <input type="text" name="question" required maxlength="300"></label><button>Ask</button>
+      </form>
+      <div id="answer" aria-live="polite"></div>
+    </section>
+    <section><h2>Everything that happened</h2><div class="scroll"><table><tbody id="history"></tbody></table></div></section>
+  </div>
+</main>
+<button id="follow" class="follow" type="button" hidden>Follow the run</button>
+<dialog id="viewer" class="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-top"><h2 id="viewer-title">What the vendor sent</h2><button id="viewer-close" class="quiet" type="button">Close</button></div>
+  <div id="viewer-body"></div>
+</dialog>
+<script src="/static/common.js"></script>
+<script src="/static/simulate.js"></script>
+<script src="/static/route.js"></script>
+<script src="/static/case.js"></script>
+<script src="/static/player.js"></script>
+</body>
+</html>

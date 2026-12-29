@@ -1,0 +1,32 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Meera Pillai",
+    "department": "Administration",
+    "reason": "Monthly stationery order",
+    "supplies": "Office stationery",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Orchid Stationers",
+    "trade_name": "Orchid Stationers",
+    "business_type": "Partnership",
+    "address": "Shop 21, Relief Road, Ahmedabad, Gujarat 380001",
+    "state": "Gujarat",
+    "contact_name": "Hetal Shah",
+    "email": "accounts@orchidstationers.example",
+    "phone": "+91 79 0000 1707",
+    "pan": "ZZNFO8463C",
+    "gst_registered": true,
+    "gstin": "24ZZNFO8463C1Z0",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Orchid Stationers",
+    "account_number": "31740055380927",
+    "ifsc": "NRMB0000729"
+  },
+  "documents": [
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf"
+  ]
+}

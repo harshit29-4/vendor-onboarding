@@ -1,0 +1,33 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Karan Bose",
+    "department": "Human Resources",
+    "reason": "Uniforms for new joiners",
+    "supplies": "Uniform stitching and repairs",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Anita Deshmukh",
+    "trade_name": "Anita Stitching Works",
+    "business_type": "Sole Proprietorship",
+    "address": "House 17, Shivaji Nagar, Nashik, Maharashtra 422002",
+    "state": "Maharashtra",
+    "contact_name": "Anita Deshmukh",
+    "email": "accounts@anitastitchingworks.example",
+    "phone": "+91 253 0000 160",
+    "pan": "ZZLPD5172M",
+    "gst_registered": false,
+    "gstin": null,
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Anita Deshmukh",
+    "account_number": "10550091473",
+    "ifsc": "SHYB0001190"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_declaration.pdf"
+  ]
+}

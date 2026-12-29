@@ -1,0 +1,56 @@
+{
+  "active_vendors": [
+    {
+      "vendor_code": "V-1001",
+      "legal_name": "Nilgiri Foods Private Limited",
+      "pan": "ZZHCN6618B",
+      "gstin": "29ZZHCN6618B1ZC",
+      "email": "accounts@nilgirifoods.example",
+      "phone": null,
+      "account_number": "50210009136648",
+      "ifsc": "UDCB0003318"
+    },
+    {
+      "vendor_code": "V-1002",
+      "legal_name": "Silverline Office Interiors Private Limited",
+      "pan": "ZZUCS2268Q",
+      "gstin": "29ZZUCS2268Q1Z1",
+      "email": "accounts@silverlineinteriors.example",
+      "phone": "+91 80 0000 3002",
+      "account_number": "50210001187409",
+      "ifsc": "UDCB0003375"
+    },
+    {
+      "vendor_code": "V-1003",
+      "legal_name": "Deccan Paper Mills Private Limited",
+      "pan": "ZZCCD7254S",
+      "gstin": "27ZZCCD7254S1ZU",
+      "email": "accounts@deccanpapermills.example",
+      "phone": "+91 20 0000 2616",
+      "account_number": "31890062204713",
+      "ifsc": "NRMB0000418"
+    },
+    {
+      "vendor_code": "V-1004",
+      "legal_name": "Ganga Chemicals Private Limited",
+      "pan": "ZZVCG8895W",
+      "gstin": "24ZZVCG8895W1ZP",
+      "email": "accounts@gangachemicals.example",
+      "phone": "+91 79 0000 2717",
+      "account_number": "50210003906281",
+      "ifsc": "UDCB0004419"
+    }
+  ],
+  "blocked_list": [
+    {
+      "pan": "ZZYFQ1647V",
+      "legal_name": "Quillmark Trading Company",
+      "reason": "Invoices raised for goods that never arrived"
+    },
+    {
+      "pan": "ZZQCB4519X",
+      "legal_name": "Brindlewood Infra Supplies Private Limited",
+      "reason": "Supplied forged test reports"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Meera Pillai",
+    "department": "Administration",
+    "reason": "Third floor layout change",
+    "supplies": "Office partitions",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Palash Interiors Private Limited",
+    "trade_name": "Palash Interiors Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "302 Linking Road, Bandra West, Mumbai, Maharashtra 400050",
+    "state": "Maharashtra",
+    "contact_name": "Ritika Sen",
+    "email": "accounts@palashinteriors.example",
+    "phone": "+91 22 0000 2111",
+    "pan": "ZZMCP5561J",
+    "gst_registered": true,
+    "gstin": "27ZZMCP5561J1ZS",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Palash Interiors Private Limited",
+    "account_number": "60480048190632",
+    "ifsc": "SHYB0002248"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf",
+    "incorporation_certificate.pdf"
+  ]
+}

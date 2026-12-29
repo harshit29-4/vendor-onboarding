@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past runs</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a href="/">Vendor onboarding</a><a href="/">Start</a><a href="/cases" aria-current="page">Past runs</a><a href="/monitoring">AI monitoring</a></nav></header>
+<section class="band home"><div>
+  <div class="opening runs"><h1>Where every vendor is right now</h1><dl id="totals" class="sums"></dl></div>
+  <div id="map"></div>
+</div></section>
+<main>
+  <section id="measures" hidden><h2>Is the process working?</h2><dl id="measure-list" class="totals"></dl></section>
+  <p id="problem" class="problem" role="alert" hidden></p>
+  <div class="card scroll">
+    <p id="picked" class="picked" hidden></p>
+    <p id="empty" hidden>No runs yet. <a href="/">Send a vendor down the line</a>.</p>
+    <table id="table" hidden>
+      <thead><tr><th>Vendor</th><th>How far it got</th><th>What happened</th><th>Next step</th><th>Started</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p class="small soft">All data is made up. <button id="reset" class="quiet small">Reset the demo</button>
+    <button id="really" class="danger small" hidden>Yes, delete all cases</button></p>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/route.js"></script>
+<script>
+const map = routeMap($("map"));
+let cases = [], picked = null;
+
+function howLong(iso) {
+  const minutes = Math.floor((Date.now() - new Date(iso)) / 60000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes} min`;
+  const [n, word] = minutes < 1440 ? [Math.floor(minutes / 60), "hour"] : [Math.floor(minutes / 1440), "day"];
+  return `${n} ${word}${n === 1 ? "" : "s"}`;
+}
+
+// Who has to act, and what they have to do.
+function nextStep(c) {
+  if (c.status === "approved") return ["", `Approved as ${c.vendor_code}`];
+  if (c.status === "rejected") return ["", "Rejected"];
+  if (c.status === "processing") return ["", "Running now"];
+  if (c.status === "requested") return ["Vendor", "fill in the form"];
+  if (c.status === "pending_vendor") return c.waiting_on === "vendor" ? ["Vendor", "reply"] : ["You", "send the message"];
+  return ["You", { ready_for_approval: "approve", pending_reviewer: "decide", frozen: "call the vendor", not_read: "read the files again" }[c.status]];
+}
+const FINISHED = ["approved", "rejected"];
+const happened = (c) => c.status === "requested" ? "Waiting for the vendor's form" : c.status === "processing" ? "The checks are running"
+  : c.status === "not_read" ? "The AI could not read the files" : c.reason && c.status !== "approved" ? c.reason
+  : c.judged ? "A reviewer accepted what the checks found" : "Every check passed";
+
+function draw() {
+  const who = (name) => cases.filter((c) => nextStep(c)[0] === name).length;
+  const running = cases.filter((c) => c.status === "processing").length;
+  $("totals").replaceChildren(...[["wait for you", who("You"), "mine"], ["wait for the vendor", who("Vendor")],
+    ["finished", cases.filter((c) => FINISHED.includes(c.status)).length], ["running", running]]
+    .map(([label, value, name = ""]) => el("div", { className: name }, el("dt", {}, label), el("dd", {}, String(value)))));
+  const counts = Object.fromEntries(ENDS.map((end) => [end.id, cases.filter((c) => end.statuses.includes(c.status)).length]));
+  map.show({ counts, picked, onEnd: (id) => { picked = picked === id ? null : id; draw(); } });
+  const end = ENDS.find((e) => e.id === picked), shown = end ? cases.filter((c) => end.statuses.includes(c.status)) : cases;
+  $("picked").hidden = !end;
+  if (end) {
+    const all = el("button", { type: "button", className: "link" }, "Show all runs");
+    all.onclick = () => { picked = null; draw(); };
+    $("picked").replaceChildren(`Only the runs that ended at "${end.title}". `, all);
+  }
+  $("empty").hidden = cases.length > 0;
+  $("table").hidden = cases.length === 0;
+  $("rows").replaceChildren(...shown.map((c) => {
+    const [actor, step] = nextStep(c), stop = c.status === "requested" ? 1 : c.stage || 8;
+    const track = el("div", { className: "track", role: "img", ariaLabel: `Stop ${stop} of 8, ${STOPS[stop - 1][0]}` }, el("i"), el("b"));
+    track.style.setProperty("--far", `${(stop - 1) / 7 * 100}%`);
+    track.style.setProperty("--end", endOf(c.status)?.color || "#ff4a1c");
+    return el("tr", {},
+      el("td", {}, el("a", { className: "strong", href: `/case/${c.id}` }, c.vendor_name.replace(/ Private Limited$/, "")),
+        el("div", { className: "small soft" }, `Case ${c.id}${c.type === "bank_change" ? ", bank change" : ""}`)),
+      el("td", {}, track, el("div", { className: "small soft" }, c.status === "processing" ? `At ${STOPS[stop - 1][0]} now`.replace("?", "") : stop === 8 ? "All 8 stops" : `Stopped at ${STOPS[stop - 1][0]}`.replace("?", ""))),
+      el("td", {}, happened(c)),
+      el("td", {}, actor ? el("strong", {}, `${actor}: `) : "", step,
+        c.waiting_on && c.waiting_since ? el("div", { className: "small soft" }, `for ${howLong(c.waiting_since)}`.replace("for just now", "just now")) : null),
+      el("td", { className: "soft small" }, when(c.created_at)));
+  }));
+}
+
+const lasting = (seconds) => seconds === null ? "None yet" : seconds < 60 ? `${Math.round(seconds)} seconds` : seconds < 5400 ? `${Math.round(seconds / 60)} min`
+  : seconds < 172800 ? `${Math.round(seconds / 3600)} hours` : `${Math.round(seconds / 86400)} days`;
+
+function drawMeasures(m) {
+  $("measures").hidden = !m.first_try.of;
+  $("measure-list").replaceChildren(...[
+    ["Complete on the first try", `${m.first_try.complete} of ${m.first_try.of}`, "New vendors that had nothing to send or correct"],
+    ["Request to active", lasting(m.to_active_seconds), "Average for vendors that were approved"],
+    ["Of that, waiting on the vendor", lasting(m.vendor_seconds), "For the form and for replies"],
+    // Rounded so that the two parts add up to the whole.
+    ["Of that, waiting on us", lasting(m.our_seconds === null ? null : Math.round(m.to_active_seconds) - Math.round(m.vendor_seconds)), "For the checks and for a person"],
+  ].map(([label, value, note]) => el("div", {}, el("dt", {}, label), el("dd", {}, value), el("dd", { className: "small soft" }, note))));
+}
+
+async function load() {
+  const [found, measures] = await Promise.all([api("/api/cases"), api("/api/measures")]);
+  cases = found;
+  drawMeasures(measures);
+  draw();
+}
+
+$("reset").onclick = () => { $("really").hidden = !$("really").hidden; };
+$("really").onclick = () => during($("really"), async () => {
+  await postJson("/api/reset", {});
+  $("really").hidden = true;
+  await load();
+});
+load().catch(showProblem);
+setInterval(() => load().catch(() => {}), 5000);
+</script>
+</body>
+</html>

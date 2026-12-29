@@ -1,0 +1,34 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Sana Qureshi",
+    "department": "Facilities",
+    "reason": "Cleaning cloth for all sites",
+    "supplies": "Cotton cloth",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Tarang Textiles Private Limited",
+    "trade_name": "Tarang Textiles Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "88 Ring Road, Surat, Gujarat 395002",
+    "state": "Gujarat",
+    "contact_name": "Jignesh Patel",
+    "email": "accounts@tarangtextiles.example",
+    "phone": "+91 261 0000 190",
+    "pan": "ZZDCT9735L",
+    "gst_registered": true,
+    "gstin": "24ZZDCT9735L1Z7",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Tarang Textiles Private Limited",
+    "account_number": "50210002258734",
+    "ifsc": "UDCB0004406"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf",
+    "incorporation_certificate.pdf"
+  ]
+}

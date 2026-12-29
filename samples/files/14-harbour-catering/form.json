@@ -1,0 +1,34 @@
+{
+  "request": {
+    "type": "new_vendor",
+    "requester": "Rohan Iyer",
+    "department": "Warehouse Operations",
+    "reason": "Meals for the night shift",
+    "supplies": "Canteen meals",
+    "iso_required": false
+  },
+  "form": {
+    "legal_name": "Harbour Catering Private Limited",
+    "trade_name": "Harbour Catering Private Limited",
+    "business_type": "Private Limited Company",
+    "address": "7 Dockyard Road, Mazgaon, Mumbai, Maharashtra 400010",
+    "state": "Maharashtra",
+    "contact_name": "Joseph Fernandes",
+    "email": "accounts@harbourcatering.example",
+    "phone": "+91 22 0000 2414",
+    "pan": "ZZSCH3386G",
+    "gst_registered": true,
+    "gstin": "27ZZSCH3386G1ZY",
+    "micro_or_small": false,
+    "udyam_number": null,
+    "bank_account_name": "Vikram Malhotra",
+    "account_number": "60480019573348",
+    "ifsc": "SHYB0002231"
+  },
+  "documents": [
+    "pan_card.pdf",
+    "cancelled_cheque.pdf",
+    "gst_certificate.pdf",
+    "incorporation_certificate.pdf"
+  ]
+}
