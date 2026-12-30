@@ -70,7 +70,13 @@ const player = (() => {
       el("td", { className: "soft small" }, when(h.at)), el("td", {}, h.who), el("td", {}, h.what))));
   }
 
-  const map = routeMap($("map"), { gap: 40 });
+  const bar = chapters($("map"));
+  let filming = false;  // The film plays the run. Without it the stages are shown as cards, one below the other.
+  function roll(on) {
+    filming = on;
+    document.body.classList.toggle("filming", on);
+    if (!on) film.stop();
+  }
   new ResizeObserver(() => document.documentElement.style.setProperty("--band", `${band.offsetHeight}px`)).observe(band);
 
   function line() {
@@ -79,11 +85,8 @@ const player = (() => {
     const states = c.stages.map((s) => s.number <= seen ? s.state : s.number === at ? "running" : "waiting");
     const end = ENDED(c) && seen >= resting() ? endOf(c.status)?.id : undefined;
     const open = (number) => { document.activeElement?.blur(); halt(); at = number; draw(); toStage(); };
-    map.show({
-      // The train waits at the last stop that was reached, also when the visitor looks back at an earlier one.
-      at: playing ? at : c.status === "not_read" ? 3 : Math.max(1, ...c.stages.filter((s) => s.state !== "waiting").map((s) => s.number)),
-      states: states.slice(0, 8), looking: at < 9 && !(end && at >= 8) ? at : 0, end,
-      name: c.vendor_name.replace(/ Private Limited$/, ""), onStop: open, onEnd: () => open(resting()),
+    bar.show({
+      states: states.slice(0, 8), looking: at < 9 && !(end && at >= 8) ? at : 0, end, onStop: open, onEnd: () => open(resting()),
     });
   }
 
@@ -105,6 +108,7 @@ const player = (() => {
     line();
     controls();
     if (!at) return $("scene").replaceChildren();
+    if (filming) return;
     const s = c.stages[at - 1];
     const busy = s.number > seen;
     const key = JSON.stringify([at, busy, busy || [c.status, c.version, c.questions, c.message?.sent_at, c.stages]]);
@@ -142,6 +146,7 @@ const player = (() => {
     if (!playing) return;
     turn++;
     playing = paused = false;
+    roll(false);
     seen = 9;
     if (!ENDED(c)) follow();
     drawn = "";
@@ -191,6 +196,7 @@ const player = (() => {
     follows(true);
     await fetchCase();
     keepAsking(mine);
+    if (c.stages.length && film.fits) return shoot(mine);
     while (mine === turn) {
       const s = c.stages[seen];
       if (!s || ENDED(c) && ["waiting", "running"].includes(s.state)) break;
@@ -219,9 +225,40 @@ const player = (() => {
     if (mine === turn) finish(following);
   }
 
+  // The same walk as a film. A scene only starts once the server has finished its stage.
+  async function shoot(mine) {
+    roll(true);
+    controls();
+    film.start(c);
+    toStage();
+    const step = async (ms) => { await hold(ms, mine); return mine === turn && !hurry; };
+    while (mine === turn && seen < 8) {
+      const s = c.stages[seen];
+      if (ENDED(c) && ["waiting", "running"].includes(s.state)) break;
+      at = s.number;
+      line();
+      if (["waiting", "running"].includes(s.state) || at === 8 && !ENDED(c)) {  // The server is still at it.
+        await film.idle(at, c, step);
+        await wait(300);
+        await fetchCase();
+        continue;
+      }
+      hurry = false;
+      // A stop that was skipped is passed without halting, except the one that says why nothing changed.
+      if (s.state !== "skipped" || at === 7 && c.stages[5].state !== "skipped") await film.scene(at, c, step);
+      if (mine !== turn) return;  // The visitor stopped the film to look around.
+      seen = at;
+      if (at < 8) at++;
+      line();
+    }
+    hurry = false;
+    if (mine === turn) finish(following);
+  }
+
   function finish(move = false) {
     turn++;
     playing = paused = false;
+    roll(false);
     seen = 9;
     at = resting();
     drawn = "";
@@ -240,12 +277,13 @@ const player = (() => {
   // Holds the run while a file is open.
   function keepWaiting(yes) {
     looking = yes;
+    film.pause(yes || paused);
     if (c) controls();
   }
   viewer.box.addEventListener("close", () => keepWaiting(false));
 
-  $("pause").onclick = () => { paused = !paused; controls(); };
-  $("next").onclick = () => { paused = false; hurry = true; controls(); };
+  $("pause").onclick = () => { paused = !paused; film.pause(paused); controls(); };
+  $("next").onclick = () => { paused = false; film.pause(false); hurry = true; controls(); };
   $("skip").onclick = async () => {
     turn++;
     await follow();
