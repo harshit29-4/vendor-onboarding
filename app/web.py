@@ -3,7 +3,9 @@
 Run:  python -m uvicorn app.web:app
 """
 
+import hashlib
 import json
+import re
 import shutil
 import sys
 import threading
@@ -12,7 +14,7 @@ from contextlib import asynccontextmanager, closing
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -661,13 +663,14 @@ def create_app(data_dir, choose_ai=ai.choose, pause=0.6, in_background=True, see
 
     # ---- Pages ----
 
+    version = _static_version()
     for address, page in {"/": "index", "/cases": "cases", "/request": "request",
                           "/form/{code}": "form", "/case/{case_id}": "case",
                           "/reply/{code}": "reply", "/bank-change": "bank",
                           "/monitoring": "monitoring"}.items():
         # HEAD too, because uptime checkers ask with it.
         app.api_route(address, methods=["GET", "HEAD"], include_in_schema=False)(
-            _page(PAGES / f"{page}.html"))
+            _page(PAGES / f"{page}.html", version))
 
     @app.exception_handler(404)
     async def not_found(request, error):
@@ -675,13 +678,33 @@ def create_app(data_dir, choose_ai=ai.choose, pause=0.6, in_background=True, see
             return JSONResponse({"detail": getattr(error, "detail", "Not found")}, 404)
         return FileResponse(PAGES / "not-found.html", 404)
 
-    app.mount("/static", StaticFiles(directory=PAGES), name="static")
+    app.mount("/static", FreshFiles(directory=PAGES), name="static")
     app.mount("/samples", StaticFiles(directory=SAMPLES), name="samples")
     return app
 
 
-def _page(path):
-    return lambda: FileResponse(path, headers={"Cache-Control": "no-cache"})
+class FreshFiles(StaticFiles):
+    """Without this header a browser may go on using an old script for hours after an update."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
+def _static_version():
+    """A short code that changes whenever a script or a style sheet changes."""
+    files = sorted(path for path in PAGES.iterdir() if path.suffix in (".js", ".css"))
+    return hashlib.sha256(b"".join(path.read_bytes() for path in files)).hexdigest()[:10]
+
+
+def _page(path, version):
+    """The page, with the version in each address, so it never gets an older script or style."""
+    def page():
+        text = re.sub(r'(/static/[\w-]+\.(?:js|css))"', rf'\1?v={version}"',
+                      path.read_text(encoding="utf-8"))
+        return HTMLResponse(text, headers={"Cache-Control": "no-cache"})
+    return page
 
 
 def _parse_form(text):

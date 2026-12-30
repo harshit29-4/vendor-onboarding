@@ -559,7 +559,7 @@ function chapters(box) {
       parts.forEach((part, i) => {
         const word = states[i];
         part.className = `part ${word}${looking === i + 1 ? " here" : ""}`;
-        part.lastChild.textContent = `${SIGNS[word] ? `${SIGNS[word]} ` : ""}${STOPS[i][0]}`;
+        part.lastChild.replaceChildren(...(SIGNS[word] ? [el("b", {}, `${SIGNS[word]} `)] : []), STOPS[i][0]);
         part.disabled = word === "waiting" || word === "running";
         part.onclick = () => onStop(i + 1);
         if (looking === i + 1) part.setAttribute("aria-current", "step"); else part.removeAttribute("aria-current");

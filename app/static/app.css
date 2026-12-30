@@ -262,10 +262,10 @@ q { overflow-wrap: anywhere; }
   .opening .lead { flex-basis: auto; } .track { width: 110px; }
   .page { max-height: 320px; }
   .route .end .who { display: none; } .opening { margin-bottom: 4px; }
-  .run { position: static; } .run #about { display: none; } .controls button { padding: 8px 10px 6px; font-size: 15px; }
+  .run { position: static; } .controls button { padding: 8px 10px 6px; font-size: 15px; }
   .band > div, .home > div, main, header nav { padding-left: 16px; padding-right: 16px; }
 }
-@media (max-height: 800px) { .run #about, .run .who { display: none; } .run h1 { font-size: 24px; } .say h2 { font-size: 26px; } .say p { font-size: 16px; margin-bottom: 4px; } }
+@media (max-height: 800px) { .say h2 { font-size: 26px; } .say p { font-size: 16px; margin-bottom: 4px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* The thin bar with one part for each stop */
@@ -404,3 +404,43 @@ body:not(.filming) .run-page { animation: arrive .5s ease both; }
 .f-end strong { font-size: 23px; font-weight: 850; line-height: 1.1; padding-top: 3px; } .f-end span { font-size: 16px; color: var(--soft); }
 .f-end.asked .dot { box-shadow: 0 0 0 7px #ffffffcc; } .f-end.no { opacity: .3; } .f-end.no .dot { box-shadow: none; }
 .f-end.yes .dot { background: var(--end); } .f-end.yes strong { font-size: 27px; color: var(--end); } .f-end.yes { opacity: 1; }
+
+/* The run page: one slim bar on top, so the film gets nearly the whole window */
+.filming header { display: none; }
+.run > div { max-width: none; display: flex; align-items: center; gap: 10px 24px; padding: 10px 32px 7px; }
+.run h1 { font-size: 21px; line-height: 1.15; margin: 0; flex: none; max-width: 240px; padding-top: 3px; }
+.run #map { flex: 1 1 0; min-width: 0; }
+.run .controls { flex: none; gap: 6px; margin-left: auto; }
+.run .controls button { font-size: 15px; padding: 7px 12px 4px; }
+.chapters .part { padding: 5px 0 0; }
+.chapters .part > i { margin-bottom: 5px; }
+.chapters span { padding-bottom: 3px; }
+@media (max-width: 1420px) { .run > div { gap: 10px 16px; padding-left: 20px; padding-right: 20px; } .chapters .part { font-size: 13px; } .chapters .part b { display: none; } }
+@media (max-width: 1180px) { .run > div { flex-wrap: wrap; } .run #map { order: 3; flex-basis: 100%; } .run h1 { max-width: none; } }
+.run-note { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; color: var(--soft); margin-bottom: 14px; }
+.run-note p { margin: 0; }
+.source.now::before, .source.live::before { width: 9px; height: 9px; margin-right: 7px; }
+
+/* The end of a run: the status across the top, then what a person does next, with the files beside it */
+.scene.result { grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; margin-top: 0; }
+.result .verdict { grid-column: 1 / -1; margin: 0; padding: 18px 24px 14px; display: flex; flex-wrap: wrap; gap: 8px 48px; align-items: center; }
+.verdict > div { flex: 1 1 340px; min-width: 0; }
+.result .verdict h2 { font-size: 30px; margin-bottom: 4px; }
+.result .verdict p, .result .verdict li { font-size: 17px; margin-bottom: 2px; }
+.result .verdict h3 { font-size: 15px; margin: 0 0 2px; }
+.result .verdict h3 ~ h3 { margin-top: 10px; }
+.result .verdict .code { font-size: 40px; margin: 0; }
+.result .panel { padding: 18px 24px; margin-bottom: 16px; }
+.result .files { padding: 16px; }
+.result .files .file-list { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.result .files .file { padding: 5px 8px; }
+.result .files img, .result .files .form-icon { width: 34px; height: 42px; }
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 12px 40px; }
+.split .stack { margin-top: 8px; }
+.letter-form { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px 32px; align-content: start; }
+.letter-form .letter { grid-row: 1 / 20; }
+.letter-form > :not(.letter) { grid-column: 2; }
+@media (max-width: 1000px) { .scene.result, .split, .letter-form { grid-template-columns: minmax(0, 1fr); } .letter-form .letter { grid-row: auto; } .letter-form > :not(.letter) { grid-column: 1; } }
+.result .panel.verdict { margin-bottom: 0; }
+.result .turn .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
+@media (max-width: 1000px) { .result .turn .fields { grid-template-columns: minmax(0, 1fr); } }

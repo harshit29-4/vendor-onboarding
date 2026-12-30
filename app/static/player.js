@@ -62,7 +62,8 @@ const player = (() => {
     if (c && (c.status !== fresh.status || c.version !== fresh.version)) $("answer").replaceChildren();
     c = fresh;
     document.title = `${c.vendor_name}: ${STATUS[c.status][0]}`;
-    $("name").textContent = c.vendor_name;
+    $("name").textContent = c.vendor_name.replace(/ Private Limited$/, "");
+    $("name").title = c.vendor_name;
     $("about").textContent = `Case ${c.id}. ${c.request.type === "bank_change" ? "Change of bank account, asked for" : `${c.request.supplies}. Asked for`} by ${c.request.requester}, ${c.request.department}.`;
     $("unsent").hidden = c.status !== "requested";
     $("link").href = `/form/${c.link_code}`;
@@ -118,11 +119,13 @@ const player = (() => {
     const reply = at === 1 && c.version > 1;
     const change = c.request.type === "bank_change" && CHANGE[at];
     const [, question, why] = reply ? ["", "The vendor sent a reply", "The whole case is checked again, because a reply can change anything."] : change || STAGES[at];
-    $("say").hidden = false;
+    // The result speaks for itself, so it gets the whole page.
+    const ended = at >= 8 && ENDED(c) && !busy && s.state !== "skipped" && (at === resting() || at === 8);
+    $("say").hidden = ended;
     const result = reply || at >= 8 && ENDED(c) && !busy ? "" : s.result;
     $("say").replaceChildren(el("h2", {}, question), el("p", { className: "soft" }, why),
       ...(result && !CHECKS[at] && at !== 3 ? [el("p", {}, el("strong", {}, result))] : []));
-    $("scene").className = `scene${playing ? " moving" : ""}`;
+    $("scene").className = `scene${playing ? " moving" : ""}${ended ? " result" : ""}`;
     if (busy) {
       const files = at === 3 ? [el("div", { className: "wide reading" }, filePanel("The AI is reading these files", "", ...sent.now.files.map((f) => fileButton(f, sent.now.version))))] : [];
       return $("scene").replaceChildren(el("div", { className: "wide working" }, s.result || "Working on it..."), ...files);
@@ -130,7 +133,7 @@ const player = (() => {
     const parts = at === 1 ? arrived(c)
       : at === 3 && c.documents.length ? readingScene()
       : CHECKS[at] && s.state !== "skipped" ? checks(c, at)
-      : at >= 8 && ENDED(c) && s.state !== "skipped" && (at === resting() || at === 8) ? outcome(c, sampleOf())
+      : ended ? outcome(c, sampleOf())
       : [el("div", { className: "wide working" }, s.result || "This stage has not been reached.")];
     $("scene").replaceChildren(...parts);
     if (reading && !playing) reading.open(0).then(() => reading?.point(0));
@@ -229,8 +232,8 @@ const player = (() => {
   async function shoot(mine) {
     roll(true);
     controls();
+    scrollTo({ top: 0, behavior: "instant" });
     film.start(c);
-    toStage();
     const step = async (ms) => { await hold(ms, mine); return mine === turn && !hurry; };
     while (mine === turn && seen < 8) {
       const s = c.stages[seen];
@@ -257,6 +260,7 @@ const player = (() => {
 
   function finish(move = false) {
     turn++;
+    const filmed = filming;  // Then the page takes the film's place, without a scroll that anyone sees.
     playing = paused = false;
     roll(false);
     seen = 9;
@@ -264,7 +268,8 @@ const player = (() => {
     drawn = "";
     history.replaceState(null, "", location.pathname);
     draw();
-    if (move) toStage();
+    if (move && filmed) scrollTo({ top: document.querySelector("header").offsetHeight, behavior: "instant" });
+    else if (move) toStage();
   }
 
   // After an action. A refused one leaves the form as it is, unless the case itself has moved on.

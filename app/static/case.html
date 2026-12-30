@@ -10,17 +10,16 @@
 <body>
 <header><nav><a href="/">Vendor onboarding</a><a href="/">Start</a><a href="/cases">Past runs</a><a href="/monitoring">AI monitoring</a></nav></header>
 <section class="band run"><div>
-  <div class="top">
-    <div class="names"><h1 id="name">Case</h1><p id="source" class="source"></p><p id="about"></p></div>
-    <div id="controls" class="controls" hidden>
-      <button id="pause" type="button">Pause</button><button id="next" type="button">Next scene</button><button id="skip" type="button">Skip to the result</button>
-      <button id="replay" type="button">Watch it again</button><button id="again" type="button" hidden>New run with this vendor</button>
-    </div>
-  </div>
+  <h1 id="name">Case</h1>
   <div id="map" hidden></div>
+  <div id="controls" class="controls" hidden>
+    <button id="pause" type="button">Pause</button><button id="next" type="button">Next scene</button><button id="skip" type="button">Skip</button>
+    <button id="replay" type="button">Watch again</button><button id="again" type="button" title="A new run with this vendor" hidden>New run</button>
+  </div>
 </div></section>
 <div id="film" class="film" hidden></div>
 <main class="run-page">
+  <div class="run-note"><p id="about"></p><p id="source" class="source"></p></div>
   <p id="problem" class="problem" role="alert" hidden></p>
   <div id="unsent" class="panel" hidden>
     <p>The vendor has not sent the form yet.</p><a id="link" class="button">Open the vendor's form</a>

@@ -312,11 +312,11 @@ function verdict(c) {
   const failed = c.checks.filter((x) => x.outcome === "failed").map((x) => x.message);
   const byPerson = c.status === "rejected" && c.history.findLast((h) => h.who !== "App" && /^(Rejected the case|Called)/.test(h.what));
   const reasons = byPerson ? [byPerson.what] : c.status === "not_read" ? [last.what] : failed;
-  const box = el("div", { className: `panel verdict ${STATUS[c.status][1]}` }, el("h2", {}, title), el("p", {}, text));
+  const said = el("div", {}, el("h2", {}, title), el("p", {}, text)), box = el("div", { className: "why" });
   if (c.vendor_code && c.status === "approved") box.append(el("p", { className: "code" }, c.vendor_code), el("p", { className: "small" }, "Vendor code"));
   if (reasons.length) box.append(el("h3", {}, "Why"), el("ul", {}, ...reasons.map((r) => el("li", {}, r))));
   if (accepted.length) box.append(el("h3", {}, "Did not pass, but a person accepted it"), el("ul", {}, ...accepted.map((x) => el("li", {}, x.message))));
-  return box;
+  return el("div", { className: `panel verdict ${STATUS[c.status][1]}` }, said, box.childNodes.length ? box : null);
 }
 
 // The name is remembered, so a visitor types it once.
@@ -331,8 +331,8 @@ const otherName = (names) => input("Your name", "name", { value: names.some((n) 
 const listed = (items) => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`;
 
 // A form that sends its fields and then shows the case again.
-function actionForm(fields, buttons, send) {
-  const form = el("form", { className: "stack" }, ...fields, el("div", { className: "buttons" }, ...buttons));
+function actionForm(fields, buttons, send, look = "") {
+  const form = el("form", { className: `stack ${look}` }, ...fields, el("div", { className: "buttons" }, ...buttons));
   form.onsubmit = (event) => {
     event.preventDefault();
     const values = Object.fromEntries(new FormData(form));
@@ -359,13 +359,13 @@ function approveCard(c) {
   const accepted = c.checks.filter((x) => x.accepted);
   const open = [!change && c.form.gstin ? "Whether the GST number is active on the government portal" : "", change ? "" : "Whether the PAN is active",
     "Whether the bank agrees who owns the account", "Whether the papers are genuine"].filter(Boolean);
-  return [el("h2", {}, "Your turn: approve"), facts(["Vendor", c.form.legal_name], ["Pay into", `${c.form.account_number}, ${c.form.ifsc}`], ["Account name", c.form.bank_account_name],
+  return [el("h2", {}, "Your turn: approve"), el("div", { className: "split" }, el("div", {}, facts(["Vendor", c.form.legal_name], ["Pay into", `${c.form.account_number}, ${c.form.ifsc}`], ["Account name", c.form.bank_account_name],
     ["Small business", c.form.udyam_number]),
     ...[...worth, ...accepted].map((x) => el("div", { className: x.accepted ? "note" : "note fine" }, el("strong", {}, x.accepted ? "Did not pass, but a person accepted it" : x.title), el("br"), x.message)),
-    el("div", { className: "open" }, el("h3", {}, "What the app did not check"), el("ul", {}, ...open.map((text) => el("li", {}, text)))),
-    el("p", { className: "small soft" }, `${listed(Object.entries(c.took_part).map(([name, what]) => `${name} ${what}`))}, so someone else has to approve.`),
+    el("div", { className: "open" }, el("h3", {}, "What the app did not check"), el("ul", {}, ...open.map((text) => el("li", {}, text))))),
+    el("div", {}, el("p", { className: "small soft" }, `${listed(Object.entries(c.took_part).map(([name, what]) => `${name} ${what}`))}, so someone else has to approve.`),
     actionForm([otherName(Object.keys(c.took_part))], [button(c.request.type === "bank_change" ? "Approve the new account" : "Approve this vendor")],
-      (values) => postJson(`/api/cases/${id}/approve`, values)), rejectInstead()];
+      (values) => postJson(`/api/cases/${id}/approve`, values)), rejectInstead()))];
 }
 
 function letter(m, ...foot) {
@@ -387,7 +387,7 @@ function messageCard(c) {
   return [el("h2", {}, c.status === "pending_vendor" ? "Your turn: send the message" : c.status === "approved" ? "Send the good news" : "Tell the vendor"), el("p", { className: "small soft" }, source),
     actionForm([letter(m, c.trusted && m.to !== c.from_email ? el("p", { className: "small soft" }, "It goes to the address on file, not to the address this came from.") : null),
       el("details", {}, el("summary", {}, "Change the text"), el("div", { className: "stack" }, ...edit)), nameInput()], [button("Send to the vendor")],
-    (values) => postJson(`/api/cases/${id}/send`, values))];
+    (values) => postJson(`/api/cases/${id}/send`, values), "letter-form")];
 }
 
 function vendorTurn(c, sample) {
@@ -451,5 +451,6 @@ function outcome(c, sample) {
   }
   if (["approved", "rejected"].includes(c.status)) cards.push([el("h2", {}, "What next?"), el("div", { className: "buttons" },
     el("a", { className: "button", href: "/" }, "Run another vendor"), el("a", { className: "button quiet", href: "/cases" }, "See all past runs"))]);
-  return [el("div", {}, verdict(c), filesOf(c, 8)), el("div", {}, ...cards.map((parts) => el("section", { className: "panel" }, ...parts.filter(Boolean))))];
+  // The status goes across the top. Below it, what a person does next gets most of the width.
+  return [verdict(c), el("div", { className: "turn" }, ...cards.map((parts) => el("section", { className: "panel" }, ...parts.filter(Boolean)))), filesOf(c, 8)];
 }

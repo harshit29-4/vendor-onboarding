@@ -745,3 +745,11 @@ def test_an_unknown_page_is_a_page_and_an_unknown_case_is_not(client):
 
 def test_an_uptime_checker_may_ask_for_the_headers_only(client):
     assert client.head("/").status_code == 200
+
+
+def test_a_browser_never_keeps_an_old_script_after_an_update(client):
+    page = client.get("/case/1")
+    assert page.headers["cache-control"] == "no-cache"
+    assert '/static/film.js?v=' in page.text and '/static/app.css?v=' in page.text
+    assert client.get("/static/film.js").headers["cache-control"] == "no-cache"
+    assert client.head("/case/1").status_code == 200
