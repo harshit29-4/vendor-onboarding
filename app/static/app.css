@@ -407,7 +407,7 @@ body:not(.filming) .run-page { animation: arrive .5s ease both; }
 
 /* The run page: one slim bar on top, so the film gets nearly the whole window */
 .filming header { display: none; }
-.run > div { max-width: none; display: flex; align-items: center; gap: 10px 24px; padding: 10px 32px 7px; }
+.run > div { max-width: none; display: flex; align-items: center; gap: 10px 24px; padding: 8px 32px 4px; }
 .run h1 { font-size: 21px; line-height: 1.15; margin: 0; flex: none; max-width: 240px; padding-top: 3px; }
 .run #map { flex: 1 1 0; min-width: 0; }
 .run .controls { flex: none; gap: 6px; margin-left: auto; }
@@ -444,3 +444,20 @@ body:not(.filming) .run-page { animation: arrive .5s ease both; }
 .result .panel.verdict { margin-bottom: 0; }
 .result .turn .fields { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; }
 @media (max-width: 1000px) { .result .turn .fields { grid-template-columns: minmax(0, 1fr); } }
+
+/* Whose side a page is on: blue for the vendor, black for the accounts team */
+.side { background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.2; padding: 5px 10px 3px; border-radius: 5px; white-space: nowrap; }
+.side.vendor { background: #2b5fd9; }
+header nav:has(.side) a:first-child { margin-right: 0; }
+header .side { margin: 0 auto 4px -8px; }
+.whose { flex: none; } .band .whose p { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.1; color: var(--ink); }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 14px; }
+.door { background: var(--ink); color: #fff; border-radius: 8px; padding: 15px 22px 11px; text-decoration: none; }
+.door.vendor { background: #2b5fd9; }
+.door strong { display: block; font-size: 23px; font-weight: 800; line-height: 1.2; }
+.door strong::after { content: " \2192"; }
+.door:hover strong { text-decoration: underline; }
+.try { font-size: 20px; margin: 18px 0 -10px; }
+.ways { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .doors { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { header nav:has(.side) a:first-child { width: auto; } header .side { margin-right: 0; margin-left: 0; } }

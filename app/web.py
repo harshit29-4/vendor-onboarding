@@ -667,6 +667,7 @@ def create_app(data_dir, choose_ai=ai.choose, pause=0.6, in_background=True, see
     for address, page in {"/": "index", "/cases": "cases", "/request": "request",
                           "/form/{code}": "form", "/case/{case_id}": "case",
                           "/reply/{code}": "reply", "/bank-change": "bank",
+                          "/vendor": "vendor",
                           "/monitoring": "monitoring"}.items():
         # HEAD too, because uptime checkers ask with it.
         app.api_route(address, methods=["GET", "HEAD"], include_in_schema=False)(

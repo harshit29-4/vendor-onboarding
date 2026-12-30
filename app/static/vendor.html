@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For vendors</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header><nav><a href="/">Vendor onboarding</a><span class="side vendor">Vendor's side</span><a href="/">Start</a><a href="/vendor" aria-current="page">Vendor home</a></nav></header>
+<main class="narrow">
+  <h1>What do you need to do?</h1>
+  <p class="soft">A real vendor gets a private link by email and sees only their own page. This demo has no emails or logins, so you start here.</p>
+  <p id="problem" class="problem" role="alert" hidden></p>
+
+  <form id="new" class="card">
+    <h2>Send my details for the first time</h2>
+    <p class="soft">Normally someone at the company asks for you first. Here the app fills in that request for you.</p>
+    <div class="fields">
+      <label class="wide">Play a sample vendor <span class="soft">(made-up data)</span>
+        <select id="sample"><option value="">None, I will type my own</option></select></label>
+      <label>Business name <input type="text" name="vendor_name" required maxlength="120"></label>
+      <label>What do you supply? <input type="text" name="supplies" required maxlength="200"></label>
+      <div class="wide"><button>Open my form</button></div>
+    </div>
+  </form>
+
+  <div class="card">
+    <h2>Answer the accounts team</h2>
+    <p id="none" class="soft" hidden>Nobody is waiting for a vendor right now.</p>
+    <div id="open" hidden>
+      <p class="soft">These vendors have something to answer. Pick one to play it.</p>
+      <ul id="waiting" class="more ways"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Change my bank account</h2>
+    <p class="soft">For vendors the company already pays. A person confirms every change by phone.</p>
+    <a class="button" href="/bank-change">Change bank details</a>
+  </div>
+</main>
+<script src="/static/common.js"></script>
+<script>
+const form = $("new");
+// Stands in for the colleague who asks for a vendor, when a visitor starts from the vendor's side.
+const COLLEAGUE = { requester: "Asha Menon", department: "Purchasing", reason: "Started from the vendor's page in the demo", iso_required: false };
+let samples = [];
+const chosenSample = () => samples.find((s) => s.id === $("sample").value);
+
+$("sample").onchange = () => {
+  const sample = chosenSample();
+  form.vendor_name.value = sample ? sample.form.trade_name || sample.form.legal_name : "";
+  form.supplies.value = sample ? sample.request.supplies : "";
+};
+
+form.onsubmit = (event) => {
+  event.preventDefault();
+  during(event.submitter, async () => {
+    const sample = chosenSample(), { type, ...asked } = sample ? sample.request : COLLEAGUE;
+    const saved = await postJson("/api/cases", { ...asked, vendor_name: form.vendor_name.value, supplies: form.supplies.value });
+    location.href = `/form/${saved.link_code}` + (sample ? `?sample=${encodeURIComponent(sample.id)}` : "");
+  });
+};
+
+async function load() {
+  const cases = await api("/api/cases");
+  const waiting = cases.filter((c) => c.status === "requested" || c.status === "pending_vendor" && c.waiting_on === "vendor");
+  $("none").hidden = waiting.length > 0;
+  $("open").hidden = !waiting.length;
+  $("waiting").replaceChildren(...waiting.map((c) => {
+    const name = c.vendor_name.replace(/ Private Limited$/, ""), first = c.status === "requested";
+    const button = el("button", { type: "button", ariaLabel: `${first ? "Open the form of" : "Reply as"} ${name}` }, first ? "Open the form" : "Reply");
+    button.onclick = () => during(button, async () => {
+      const { link_code } = await api(`/api/cases/${c.id}`);
+      location.href = `/${first ? "form" : "reply"}/${link_code}`;
+    });
+    return el("li", {}, el("div", {}, el("strong", {}, name), el("span", { className: "soft" }, first ? "The form is not sent yet." : c.reason)), button);
+  }));
+}
+api("/api/samples").then((found) => {
+  samples = found.filter((s) => s.request.type === "new_vendor");
+  $("sample").append(...samples.map((s) => el("option", { value: s.id }, `${s.form.trade_name}: ${s.situation}`)));
+}).catch(showProblem);
+load().catch(showProblem);
+addEventListener("pageshow", (event) => { if (event.persisted) load().catch(showProblem); });
+</script>
+</body>
+</html>

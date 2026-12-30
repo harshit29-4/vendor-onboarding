@@ -15,7 +15,7 @@ All names and numbers are made up, and every document is marked SAMPLE.
     pip install -r requirements.txt
     python -m uvicorn app.web:app
 
-Then open http://127.0.0.1:8000. Pick a vendor and press Send: the case moves through the nine stages on screen and stops when a person has to act. The screen shows a stage only after the server has finished it, and holds it long enough to follow. On Windows you can double-click `start.bat` instead; it starts the app and opens the page. One program serves both the pages and the back end. Closing its window stops it. It needs a key in `.env` (see "Test the AI reader").
+Then open http://127.0.0.1:8000. The start page has two entrances: "I'm a vendor" (send details, answer a message, change a bank account) and "I'm on the accounts team" (past runs, runs and decisions). Every other page says whose side it is on. There are no logins, so anyone can open both. For a quick try, pick a sample vendor and press Send: the case moves through the nine stages on screen and stops when a person has to act. The screen shows a stage only after the server has finished it, and holds it long enough to follow. On Windows you can double-click `start.bat` instead; it starts the app and opens the page. One program serves both the pages and the back end. Closing its window stops it. It needs a key in `.env` (see "Test the AI reader").
 
 ## See the rules at work
 

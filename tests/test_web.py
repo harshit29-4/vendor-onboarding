@@ -753,3 +753,13 @@ def test_a_browser_never_keeps_an_old_script_after_an_update(client):
     assert '/static/film.js?v=' in page.text and '/static/app.css?v=' in page.text
     assert client.get("/static/film.js").headers["cache-control"] == "no-cache"
     assert client.head("/case/1").status_code == 200
+
+
+def test_every_page_says_whose_side_it_is_on(client):
+    sides = {"/vendor": "Vendor", "/form/x": "Vendor", "/reply/x": "Vendor",
+             "/bank-change": "Vendor", "/cases": "Accounts team", "/request": "Accounts team",
+             "/case/1": "Accounts team", "/monitoring": "Accounts team"}
+    for address, side in sides.items():
+        assert f">{side}'s side</span>" in client.get(address).text, address
+    start = client.get("/").text
+    assert 'href="/vendor"' in start and "I'm on the accounts team" in start
